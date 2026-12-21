@@ -9,7 +9,7 @@ function renderPal(x,y,j,walking){
  function oval(a,b,r,s,c){ctx.beginPath();ctx.ellipse(a,b,r,s,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
  function stroke(d,c,w=1){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(new Path2D(d))}
  function limb(a,b,c,d,e,f,col,width){stroke(`M${a} ${b} Q${c} ${d} ${e} ${f}`,shade(col,-30),width+1.6);stroke(`M${a} ${b} Q${c} ${d} ${e} ${f}`,grad(col,a-width,b,a+width,b),width)}
- oval(0,3,30,8,'#30243b35');ctx.translate(0,motion?Math.abs(swing)*-2:0);
+ oval(0,3,30,8,'#30243b35');ctx.translate(0,motion?Math.abs(swing)*-.65:0);
  const short=['Shorts','Capris'].includes(bottom),skirt=['Skirt','Pleated skirt'].includes(bottom)||top==='Dress';
  for(let side of [-1,1]){let foot=side*11+swing*side*9, knee=side*10+swing*side*4;limb(side*10,-45,knee,-25,foot,-5,pants,bottom==='Wide leg'?17:12);if(short||skirt)limb(knee,bottom==='Capris'?-15:-24,foot,-12,foot,-5,skin,10);if(bottom==='Cargo pants')shape(`M${knee-6} -32 h12 v9 h-12z`,shade(pants,-15));let boot=v('shoeStyle')==='Boots';shape(`M${foot-7} ${boot?-16:-7} Q${foot+3} -10 ${foot+6} -5 Q${foot+14} -3 ${foot+12} 2 Q${foot+3} 5 ${foot-8} 2Z`,grad(shoe,foot,-10,foot,4),shade(shoe,-40));stroke(`M${foot-7} 1 Q${foot+3} 4 ${foot+12} 1`,shade(shoe,55),2);if(v('shoeStyle')==='Sneakers')for(let k=0;k<3;k++)stroke(`M${foot-2+k*2} ${-5+k} l4 0`,'#eee',.8);}
  if(hs==='Long'||hs==='Bob'||extra==='Ponytail')shape('M-22 -119 Q-34 -104 -26 -76 Q0 -66 25 -77 Q34 -108 18 -120Z',grad(hair,-25,-120,25,-80));
